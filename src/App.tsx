@@ -28,6 +28,7 @@ import CnnVisualizer from "./components/CnnVisualizer";
 import GeminiChatTwin from "./components/GeminiChatTwin";
 import ProjectModal from "./components/ProjectModal";
 import ContactMessagesFeed from "./components/ContactMessagesFeed";
+import LinkedInUpdates from "./components/LinkedInUpdates";
 import ResumeModal from "./components/ResumeModal";
 import { generateResumePdf } from "./utils/resumePdf";
 
@@ -431,6 +432,9 @@ export default function App() {
             ))}
           </div>
         </section>
+
+        {/* Automatically synced LinkedIn updates */}
+        <LinkedInUpdates />
 
         {/* Counter Strip Section */}
         <section className="bg-[#1b1b1c] text-[#fcf8f9] rounded-3xl p-8 md:p-12 border border-slate-800 shadow-xl overflow-hidden relative">
