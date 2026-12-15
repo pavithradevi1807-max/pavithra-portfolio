@@ -1,0 +1,6 @@
+{
+  "name": "Lumina - Pavithra Devi K Portfolio",
+  "description": "Professional portfolio showcase for Pavithra Devi K, featuring interactive neural network builders, custom case study examiners, and a live server-side recruiter inbox feed.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
