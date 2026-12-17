@@ -1,5 +1,20 @@
 {
-  "updatedAt": null,
-  "source": "LinkedIn RSS",
-  "posts": []
+  "updatedAt": "2026-12-17T06:12:48.666474+00:00",
+  "source": "Manual LinkedIn publisher",
+  "posts": [
+    {
+      "id": "https://www.linkedin.com/feed/update/urn:li:activity:XXXXXXXXXXXX/",
+      "title": "Completed Kaggle Intermediate Machine Learning",
+      "summary": "I'm happy to share that I have successfully completed the Intermediate Machine Learning course on Kaggle! 🎉  Through this course, I strengthened my understanding of machine learning concepts, model building, validation, and improving model performance.  This learning journey moti…",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:XXXXXXXXXXXX/",
+      "publishedAt": "2026-12-17T06:12:48.666449+00:00",
+      "category": "Technical Learning",
+      "tags": [
+        "Kaggle",
+        "Python",
+        "Machine Learning",
+        "AI"
+      ]
+    }
+  ]
 }
