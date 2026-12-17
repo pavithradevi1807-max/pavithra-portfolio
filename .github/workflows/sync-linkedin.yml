@@ -1,42 +1,59 @@
-name: Sync LinkedIn posts
+name: Publish LinkedIn post to portfolio
 
 on:
-  schedule:
-    - cron: "17 3,15 * * *"
   workflow_dispatch:
+    inputs:
+      post_title:
+        description: Short headline for your portfolio card
+        required: true
+        type: string
+      post_text:
+        description: LinkedIn post content (summary card uses first 280 characters)
+        required: true
+        type: string
+      post_url:
+        description: URL of your LinkedIn post
+        required: true
+        type: string
+      post_category:
+        description: Portfolio category
+        required: true
+        type: choice
+        options:
+          - Technical Learning
+          - Projects
+          - Certifications
+          - Achievements
+      post_tags:
+        description: Comma-separated tags (optional)
+        required: false
+        type: string
+      post_date:
+        description: Published date ISO format (optional; defaults to current time)
+        required: false
+        type: string
 
 permissions:
   contents: write
 
-concurrency:
-  group: linkedin-post-sync
-  cancel-in-progress: false
-
 jobs:
-  sync:
+  publish:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-
-      - name: Fetch and format LinkedIn posts
+      - uses: actions/checkout@v4
+      - name: Add post to portfolio feed
         env:
-          LINKEDIN_RSS_URL: ${{ secrets.LINKEDIN_RSS_URL }}
-        run: node scripts/sync-linkedin.mjs
-
-      - name: Commit feed when changed
+          POST_TITLE: ${{ inputs.post_title }}
+          POST_TEXT: ${{ inputs.post_text }}
+          POST_URL: ${{ inputs.post_url }}
+          POST_CATEGORY: ${{ inputs.post_category }}
+          POST_TAGS: ${{ inputs.post_tags }}
+          POST_DATE: ${{ inputs.post_date }}
+        run: python scripts/publish-linkedin.py
+      - name: Commit and push update
         run: |
-          if git diff --quiet -- public/linkedin-posts.json; then
-            echo "No LinkedIn feed changes."
-            exit 0
-          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/linkedin-posts.json
-          git commit -m "chore: sync LinkedIn portfolio updates"
+          git commit -m "chore: publish LinkedIn update to portfolio"
           git push
